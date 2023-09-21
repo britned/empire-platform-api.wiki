@@ -15,5 +15,5 @@
 
 This wiki acts as a technical knowledgebase which demonstrates various specific use cases which can come up when integrating to **Empire**. The team working on **Empire** continuously expands the articles with topics about the semantics of the different features.
 
-Find the articles you're interested in below or by searching the right side on the sidebar.
+Find the articles you're interested in below or by searching in the right sidebar.
 
