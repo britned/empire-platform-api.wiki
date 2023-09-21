@@ -1,6 +1,4 @@
-# Nominations
-
-## Fetching _Aggregated Nominations_
+# Fetching _Aggregated Nominations_
 
 To view your _Aggregated Nominations_ as a Participant user using the `getAggregatedNominations` endpoint, it is required to supply the following parameters to the request. The endpoint specification does not outline these as it is for general use so please follow the below additional steps:
 
