@@ -2,7 +2,7 @@
 
 To view your _Aggregated Nominations_ as a Participant user using the `getAggregatedNominations` endpoint, it is required to supply the following parameters to the request. The endpoint specification does not outline these as it is for general use so please follow the below additional steps:
 
-* specify a Delivery Day which fits your query in the `deliveryDay` query parameter
+* specify a "Delivery Day" which fits your query in the `deliveryDay` query parameter
 * always use the `TIMESCALE` option for the `type` query parameter
 * always include the `timescaleTypes` query parameter, with at least one timescale
   - use the parameter 3 times for aggregated all 3 timescales
