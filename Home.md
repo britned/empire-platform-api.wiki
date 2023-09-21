@@ -17,5 +17,5 @@ This wiki acts as a technical knowledgebase which demonstrates various specific 
 
 Find the articles you're interested in below or by searching in the right sidebar.
 
-* [[General]]
-* [[Nominations]]
+* [[General]] - topics not connected to any particular feature
+* [[Nominations]] - fetching, submitting and aggregating Nominations
