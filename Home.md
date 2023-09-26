@@ -18,4 +18,5 @@ This wiki acts as a technical knowledgebase which demonstrates various specific 
 Find the articles you're interested in below or by searching in the right sidebar.
 
 * [[General]] - topics not connected to any particular feature
+* [[Auctions]] - listing Auctions, fetching results
 * [[Nominations]] - fetching, submitting and aggregating Nominations
