@@ -48,6 +48,7 @@ You can include non-editable(locked) MTUs in your nomination XML as long as thei
 
 ### The number of points must be equal to the number of mtus in time interval ###
 The number of `<Point>` tags, defining MTUs to nominate for, isn't consistent with the timeframe defined in the `<timeInterval>` and/or the `<matching_Time_Period.timeInterval>` tag. Please ensure that the start and end timestamps are in UTC and that the end time is _not_ included as an additional MTU in the `<Point>` list.
+
 For example
 ```
 <timeInterval>
