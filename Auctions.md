@@ -60,7 +60,7 @@ For more information please visit the specific endpoint detail in the [🧭 API 
 
 # Auction Results
 
-In case these endpoints below are called when an Auction is between `PRELIMINARY_SPEC_PUBLISHED` and `BIDDING_CLOSED` statuses, **Empire** will return a 409 Conflict status code, as the Auction's results are only available after:
+In case these endpoints below are called when an Auction is between `PRELIMINARY_SPEC_PUBLISHED` and `BIDDING_CLOSED` statuses, **Empire** will return a _409 Conflict_ HTTP status with the `AUCTION_RESULTS_NOT_AVAILABLE` error code, as the Auction's results are only available after:
 
 * `PROVISIONAL_RESULTS_PUBLISHED` status for logged-in users with the `VIEW_PUBLISHED_AUCTIONS` permission (effectively all Participant Users)
 * `FINAL_RESULTS_PUBLISHED` status for anonymous (not logged in) Users
