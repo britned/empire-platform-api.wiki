@@ -23,7 +23,40 @@ and result in the `AggregatedNominations` schema to be returned with a 200 OK re
 > 💡 Please do keep in mind that this will only return your Participant organisation's _Aggregated Nominations_. In case you need to see what is BritNed's overall _Aggregated Netted Nominations_, please use the [`getPublicAggregatedNominationsOverview`](https://britned.github.io/empire-platform-api/#/public-nominations/getPublicAggregatedNominationsOverview) endpoint.
 
 
+# Enter Nominations using _XML_
 
+You can use XML files to enter or edit your nominations. The XML files should follow the [schema](https://github.com/britned/empire-platform-api/files/12791079/iec62325-451-2-schedule_v5_2.xsd.zip) as Empire will validate the uploaded file against that.
+The XML can be uploaded to Empire via the UI, using the [Manual File Upload](https://empire.britned.com/manual-file-upload) feature, or via the API.
+## Uploading a Nominations XML via the API
+To upload a nominations XML, first send a POST request to the [uploadAttachment](https://britned.github.io/empire-platform-api/#/attachment/uploadAttachment) endpoint, with the XML in the `file` field of the body, as per the documentation. This will upload the XML file as an _attachment_ to Empire. Please bear in mind that no validation takes place at this point as Empire will not interpret the file at this point, just store it.
+The file upload endpoint will return an `id`, please take a note of this.
 
+Then, send a POST request to the (uploadTimescaleNominations)[https://britned.github.io/empire-platform-api/#/manual-file-upload/uploadTimescaleNominations] endpoint, with the `attachmentId` in the body being the `id` from the above request. This will apply and interpret the previously uploaded attachment as a nominations file - triggering all validations and checks.
+Should the request return an error, it means that no nominations have been entered and the errors should be fixed before they can be processed.
 
+Example XML files can be found on (BritNed's website)[https://www.britned.com/customer-testing/], as well as examples to perform file uploads from Postman.
 
+## Common mistakes with XML nominations ##
+The below error messages are the most common pitfalls of XML nominations uploading.
+
+### MTU `<timestamp>` is not editable. The only accepted value is the one already in the system ###
+You have included at least one MTU that is not in an _editable_ status in Empire.
+An MTU is editable if you have TRs to nominate for it, and its nomination window hasn't been closed yet.
+If this error occurs, please double check the dates and times included in the XML as well as the direction of the intended nomination.
+
+You can include non-editable(locked) MTUs in your nomination XML as long as their nomination values are _exactly_ what Empire already has on record. The only exception from this is if you had no nomination for a now locked MTU and you wish to submit it in a subsequent nomination file. In this case, please ensure that you include `0` as the nomination value for the affected MTUs!
+
+### The number of points must be equal to the number of mtus in time interval ###
+The number of `<Point>` tags, defining MTUs to nominate for, isn't consistent with the timeframe defined in the `<timeInterval>` and/or the `<matching_Time_Period.timeInterval>` tag. Please ensure that the start and end timestamps are in UTC and that the end time is _not_ included as an additional MTU in the `<Point>` list.
+For example
+```
+<timeInterval>
+        <start>2023-10-04T14:00Z</start>
+        <end>2023-10-04T22:00Z</end>
+</timeInterval>
+```
+must mean that exactly 8 `<Point>` tags are listed below it.
+
+### The uploaded file does not conform to any of the given schemas ###
+There is most likely a syntax or semantic issue with the XML file you submitted. Please check your XML's conformity to the above referred schemas.
+Pay special attention to ensuring that your organisation's EIC code is correct, as well as the timestamps and directions.
