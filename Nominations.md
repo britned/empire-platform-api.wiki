@@ -25,7 +25,7 @@ and result in the `AggregatedNominations` schema to be returned with a 200 OK re
 
 # Enter Nominations using _XML_
 
-You can use XML files to enter or edit your nominations. The XML files should follow the [schema](https://github.com/britned/empire-platform-api/files/12791079/iec62325-451-2-schedule_v5_2.xsd.zip) as Empire will validate the uploaded file against that.
+You can use XML files to enter or edit your nominations. The XML files should follow the (schema)[https://github.com/britned/empire-platform-api/files/12791079/iec62325-451-2-schedule_v5_2.xsd.zip] as Empire will validate the uploaded file against that.
 The XML can be uploaded to Empire via the UI, using the [Manual File Upload](https://empire.britned.com/manual-file-upload) feature, or via the API.
 ## Uploading a Nominations XML via the API
 To upload a nominations XML, first send a POST request to the [uploadAttachment](https://britned.github.io/empire-platform-api/#/attachment/uploadAttachment) endpoint, with the XML in the `file` field of the body, as per the documentation. This will upload the XML file as an _attachment_ to Empire. Please bear in mind that no validation takes place at this point as Empire will not interpret the file at this point, just store it.
