@@ -84,10 +84,170 @@ The [`getDayAheadOrIntraDayAuctionParticipantResults`](https://britned.github.io
 
 * for the specific Participant the `allocatedTrs` per MTU.
 
-> ❗ Please note that prior to the **1.1.0 release** of the API being live the `requestedCapacity` will always be `NULL` even when the Participant's own results are requested. With the release above this endpoint will also be extended to include the `marginalPrice` for each MTU 
+> ❗ Please note that prior to the **1.1.0 release** of the API being live the `requestedCapacity` will always be `NULL` even when the Participant's own results are requested. With the release above this endpoint will also be extended to include the `marginalPrice` for each MTU
+
+# Bidding using the JSON API
+Bidding for Long Term (LT) and Day Ahead / Intraday auctions (DA/ID) has separate endpoints. This is because whilst bidding for LT requires only a requested capacity and bid amount, for DA/ID this is broken down to an MTU level - requiring a different payload to be validated.
+
+## LT bidding ##
+Use the [submitLongTermAuctionBids](https://britned.github.io/empire-platform-api/#/auction/submitLongTermAuctionBids) endpoint to submit LT bids.
+LT bids only require a `price` and a requested `capacity`, for each bid item, for example:
+```
+{
+    "bids": [
+        {
+            "value": {
+                "price": 1.0,
+                "capacity": 5000
+            }
+        },
+        {
+            "value": {
+                "price": 0.1,
+                "capacity": 6000
+            }
+        }
+    ]
+}
+```
+The above creates 2 bids:
+* one for 5MW at the bid price of €1
+* another for 6MW at the bid price of €0.1
+
+**Submitting a LT bid request for an auction will always overwrite any existing bids with the new payload!**
+If you wish to change your existing bids, you can do so by resubmitting the same payload, with the values changed accordingly.
+If you wish to append more bids to the existing ones, ensure to include the existing bids in your request, as well as the new bids you would like to add.
+
+## DA / ID bidding ##
+Use the [submitDayAheadOrIntraDayAuctionBids](https://britned.github.io/empire-platform-api/#/auction/submitDayAheadOrIntraDayAuctionBids) endpoint to submit DA or ID bids.
+DA / ID bids are grouped in bid groups, encompassing a set of bid prices and requested capacities for the auction's MTUs. You can add an arbitrary number of bid groups, as long as the requested capacity and / or the bid price differs between them, for the same MTU.
+Each bid group's bid contains an `mtu`, `price` and `capacity` element, such that:
+```
+{
+    "bidGroups": [
+        {
+            "bids": [
+                {
+                    "mtu": "2023-10-05T14:00:00Z",
+                    "value": {
+                        "price": 0.5,
+                        "capacity": 5000
+                    }
+                },
+                {
+                    "mtu": "2023-10-05T15:00:00Z",
+                    "value": {
+                        "price": 0.5,
+                        "capacity": 5000
+                    }
+                },
+                {
+                    "mtu": "2023-10-05T16:00:00Z",
+                    "value": {
+                        "price": 0.5,
+                        "capacity": 5000
+                    }
+                },
+                {
+                    "mtu": "2023-10-05T17:00:00Z",
+                    "value": {
+                        "price": 0.5,
+                        "capacity": 5000
+                    }
+                }
+            ]
+        },
+        {
+            "bids": [
+                {
+                    "mtu": "2023-10-05T14:00:00Z",
+                    "value": {
+                        "price": 1,
+                        "capacity": 6000
+                    }
+                },
+                {
+                    "mtu": "2023-10-05T15:00:00Z",
+                    "value": {
+                        "price": 1,
+                        "capacity": 6000
+                    }
+                },
+                {
+                    "mtu": "2023-10-05T16:00:00Z",
+                    "value": {
+                        "price": 1,
+                        "capacity": 6000
+                    }
+                },
+                {
+                    "mtu": "2023-10-05T18:00:00Z",
+                    "value": {
+                        "price": 1,
+                        "capacity": 6000
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
+The above creates 2 bid groups for the specified MTUs such that (in descending order of bid price):
+
+| MTU  | Bid capacity (MW) | Bid Price (EUR) |
+| ------------- | ------------- | ------------- |
+| 16:00 - 17:00  | 6  | 1 |
+| 17:00 - 18:00  | 6  | 1 |
+| 18:00 - 19:00  | 6  | 1 |
+| 19:00 - 20:00  |   |  |
+| 20:00 - 21:00  | 6  | 1 |
+
+| MTU  | Bid capacity (MW) | Bid Price (EUR) |
+| ------------- | ------------- | ------------- |
+| 16:00 - 17:00  | 5  | 0.5 |
+| 17:00 - 18:00  | 5  | 0.5 |
+| 18:00 - 19:00  | 5  | 0.5 |
+| 19:00 - 20:00  |  5 | 0.5 |
+| 20:00 - 21:00  |   |  |
+
+Please observe that the two groups contain bids for different MTUs - the second one having the last bid for a later MTU than the first one's last bid.
+
+**Submitting a DA / ID bid request for an auction will always overwrite any existing bids with the new payload!**
+If you wish to change your existing bids, you can do so by first sending a `GET` request to the [getDayAheadOrIntraDayAuctionBids](https://britned.github.io/empire-platform-api/#/auction/getDayAheadOrIntraDayAuctionBids) endpoint, to obtain the bid group IDs
+Then, include the bid group ID before each bid group, followed by the `bids` object as above.
+If you wish to append more bids to the existing ones, also ensure to include all existing bids using their bid group ID, followed by the new bid groups you wish to add.
+
+# Bidding using XML file uploads
+You can use XML files to enter or edit your bids. The XML files should follow the [schema](https://github.com/britned/empire-platform-api/files/12816275/manual-upload-bidding-schema.zip) as Empire will validate the uploaded file against that. The XML can be uploaded to Empire via the UI, using the [Manual File Upload](https://empire.britned.com/manual-file-upload) feature, or via the API.
+When uploading the bidding files via the UI, please ensure to select the appropriate bidding timescale (LT or DA/ID).
+
+## Uploading a Bidding XML via the API ##
+To upload a bidding XML, first send a POST request to the [uploadAttachment](https://britned.github.io/empire-platform-api/#/attachment/uploadAttachment) endpoint, with the XML in the `file` field of the body, as per the documentation. This will upload the XML file as an attachment to Empire. Please bear in mind that no validation takes place at this point as Empire will not interpret the file at this point, just store it. The file upload endpoint will return an `id`, please take a note of this.
+
+Then, send a POST request to the [uploadLongTermBids](https://britned.github.io/empire-platform-api/#/manual-file-upload/uploadLongTermBids) or [uploadDayAheadOrIntraDayBids](https://britned.github.io/empire-platform-api/#/manual-file-upload/uploadDayAheadOrIntraDayBids) endpoint, with the attachmentId in the body being the id from the above request. This will apply and interpret the previously uploaded attachment as the selected timescale's bidding file - triggering all validations and checks. Should the request return an error, it means that no bids have been entered and the errors should be fixed before they can be processed.
+
+Example XML files can be found on [BritNed's website](https://www.britned.com/customer-testing/), as well as examples to perform file uploads from Postman.
+
+## Common mistakes with XML bidding ##
+The below error messages are the most common pitfalls of XML bids uploading.
+
+### The uploaded file does not conform to any of the given schemas ###
+There is most likely a syntax or semantic issue with the XML file you submitted. Please check your XML's conformity to the above referred schemas. Pay special attention to ensuring that your organisation's EIC code is correct, as well as the timestamps and directions.
+
+### Auction is not open for bidding ###
+The Auction's UUID specified in the request is for an auction that is past its `Bidding Open` status. Bids are only accepted for auctions between their `Preliminary Specification Published` and `Bidding Closed` statuses.
+
+### NOT_FOUND` - Auction Not Found ###
+The Auction's UUID specified in the request is invalid. Please ensure that you use a valid auction UUID and also that you are sending the request to the appropriate environment (for example Training or Production)
+
+### MTU list misaligned. ###
+There is an issue with the MTU list supplied in the bidding XML. Commonly this is a result of either wrongly converting the MTU time to UTC or using MTUs belonging to a different auction
+
+### Bid capacity is invalid. ###
+One or more of the requested bid capacities is invalid. Please ensure to enter requested bid capacities in kWs!
 
 # Integration Examples 
 
-In the attached PDF below we have gathered a few illustrative examples on how to execute such requests:
+In the attached PDF below we have gathered a few illustrative examples on how to execute various bidding requests:
  
 [BritNed - Empire - Integration Examples.pdf](https://github.com/britned/empire-platform-api/files/12732096/BritNed.-.Empire.-.Integration.Examples.pdf)
