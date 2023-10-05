@@ -22,8 +22,33 @@ and result in the `AggregatedNominations` schema to be returned with a 200 OK re
 
 > 💡 Please do keep in mind that this will only return your Participant organisation's _Aggregated Nominations_. In case you need to see what is BritNed's overall _Aggregated Netted Nominations_, please use the [`getPublicAggregatedNominationsOverview`](https://britned.github.io/empire-platform-api/#/public-nominations/getPublicAggregatedNominationsOverview) endpoint.
 
+# Entering Nominations using the JSON API #
+The [submitTimescaleNominations](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) endpoint provides a straightforward way to submit your organisation's nominations via Empire's REST API.
+The endpoint takes a `deliveryDay`, `type` `borderDirection` and `X-Participant-Id` header, and a payload of MTUs along with their desired nomination values.
 
-# Enter Nominations using _XML_
+To ensure that you submit a valid body, it is recommended to first GET the current nomination options for the desired delivery day, timescale and border direction. Use the [getTimescaleNominations](https://britned.github.io/empire-platform-api/#/nomination/getTimescaleNominations) endpoint for this.
+The endpoint returns a set of MTUs along with their `status` (EDITABLE or LOCKED), your TRs for the provided timescale and any current nomination values in place.
+
+When submitting your new or edited nominations, ensure to:
+* Either only submit nominations for `EDITABLE` MTUs or, if submitting for `LOCKED` ones, ensure to submit the **same** value that the MTU already has.
+* Submit no `value` for the MTU if the (`LOCKED`) MTU doesn't have a nomination value, or you wouldn't like to submit a nomination for it. For example, if you'd like to submit 10MW nominations for MTUs `12:00-13:00` UTC and `14:00-15:00` UTC, use
+```
+{
+  "mtus": [{
+    "mtu": "2023-10-04T12:00:00.000Z",
+    "value": 10
+  }, {
+    "mtu": "2023-10-04T13:00:00.000Z"
+  }, {
+    "mtu": "2023-10-04T14:00:00.000Z",
+    "value": 10
+  }]
+}
+```
+* Include all MTUs in a sequence, i.e. don't leave gaps between subsequent MTUs
+* Ensure you're using the correct delivery period and border direction to avoid errors related to "Locked MTUs"
+
+# Entering Nominations using _XML_
 
 You can use XML files to enter or edit your nominations. The XML files should follow the  
 [schema](https://github.com/britned/empire-platform-api/files/12801513/manual-upload-nomination-schema.zip)
