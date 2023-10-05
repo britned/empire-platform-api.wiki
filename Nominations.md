@@ -47,6 +47,7 @@ When submitting your new or edited nominations, ensure to:
 ```
 * Include all MTUs in a sequence, i.e. don't leave gaps between subsequent MTUs
 * Ensure you're using the correct delivery period and border direction to avoid errors related to "Locked MTUs"
+* Always send _all_ nominations you wish to submit, change or keep, in every payload. Submitting nominations for the same delivery day, border direction and timescale will _overwrite_ any previous nominations!
 
 # Entering Nominations using _XML_
 
