@@ -8,3 +8,35 @@ Take the endpoints under the [`auction`](https://britned.github.io/empire-platfo
 
 * the [`getAuctions`](https://britned.github.io/empire-platform-api/#/auction/getAuctions) authenticated endpoint will return the number of bids a Participant has made for the given Auction, which is obviously not possible for the unauthenticated counterpart [`getPublicAuctions`](https://britned.github.io/empire-platform-api/#/public-auction/getPublicAuctions) endpoint
 * the [`getLongTermAuctionResults`](https://britned.github.io/empire-platform-api/#/auction/getLongTermAuctionResults) authenticated endpoint will return "provisional" results for logged in users, which will only be published to the general public once they are "finalized" and then can be queried by the [`getPublicLongTermAuctionResults`](https://britned.github.io/empire-platform-api/#/public-auction/getPublicLongTermAuctionResults)
+
+# Handling Validations
+
+Every endpoint in the specification have their validations and possible error cases thoroughly defined in the non `2xx` error codes. The best practice for handling [Platform Validations](https://github.com/britned/empire-platform-api#-errors-and-validations) is to observe the API specification and try to prepare your integration code to **avoid hitting the validations**.
+
+**1) _User_ authentication**
+
+For authenticated endpoints _User_ authentication will be checked first and will immediately result in a _401 Unauthorized_ HTTP status if the check failed
+
+> 🟢 To avoid hitting these validations make sure you always use a valid [_API Key_](https://github.com/britned/empire-platform-api#-getting-started) when submitting your API requests.
+> 
+> **Note:** It is the Participants' responsibility to securely store _API Keys_ and implement a rotation mechanism which changes the _API Keys_ at least every 90 days, **Empire** won't enforce key rotation.
+
+**2) _Permission_ check**
+
+The second step on validating requests is to check for the necessary [_Permissions_](https://github.com/britned/empire-platform-api#-roles-and-permissions) which are required to perform the request.
+
+Each _Role_ a _User_ can have in **Empire** has a set of _Permissions_ assigned to them. Changes in the assigned _Permissions_ to a specific role **won't be expected to change on-the-fly**: any change in the permission matrix will be communicated towards the Participants.
+
+> 🟢 To avoid hitting the _Permission_ validations please make sure you use an _API Key_ that belongs to a _User_ which has the necessary _Role_ (and thus _Permission_) to perform the operation.
+
+**3) Business Validations**
+
+The various business validations are encapsulated under the _400 Bad Request_, _422 Unprocessable Entity_ and _409 Conflict_ HTTP statuses with specific error codes (e.g `MTU_LIST_MISALIGNED`) assigned to each validation. 
+
+> 🟢 When writing your integration code, please study the specification carefully and follow either of the following approaches:
+>
+> A) write your code to ensure that validations won't be hit with the inputs you specify
+>   - for example in [`submitTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations)in order  to avoid hitting the `INVALID_NOMINATION_VALUE` validation, make sure you submit a `value` for each MTU between 0 and the number of your available _Transmission Rights_ (or between the `flooredValue` and your TRs in case the MTU is in `FLOORED` state)
+> 
+> B) prepare for your request being rejected and handle validation errors
+>   - errors can and should be handled individually using the `code` field returned in the error response (e.g `INVALID_NOMINATION_VALUE`)
