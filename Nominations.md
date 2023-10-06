@@ -22,70 +22,90 @@ and result in the `AggregatedNominations` schema to be returned with a 200 OK re
 
 > 💡 Please do keep in mind that this will only return your Participant organisation's _Aggregated Nominations_. In case you need to see what is BritNed's overall _Aggregated Netted Nominations_, please use the [`getPublicAggregatedNominationsOverview`](https://britned.github.io/empire-platform-api/#/public-nominations/getPublicAggregatedNominationsOverview) endpoint.
 
-# Entering Nominations using the JSON API #
-The [submitTimescaleNominations](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) endpoint provides a straightforward way to submit your organisation's nominations via Empire's REST API.
-The endpoint takes a `deliveryDay`, `type` `borderDirection` and `X-Participant-Id` header, and a payload of MTUs along with their desired nomination values.
+# Entering Nominations using the JSON API
 
-To ensure that you submit a valid body, it is recommended to first GET the current nomination options for the desired delivery day, timescale and border direction. Use the [getTimescaleNominations](https://britned.github.io/empire-platform-api/#/nomination/getTimescaleNominations) endpoint for this.
-The endpoint returns a set of MTUs along with their `status` (EDITABLE or LOCKED), your TRs for the provided timescale and any current nomination values in place.
+The [`submitTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) endpoint provides a straightforward way to submit your organisation's nominations via **Empire's** REST API.
+
+The endpoint takes a `deliveryDay`, `type` `borderDirection` query parameters, the `X-Participant-Id` header, and a payload of MTUs along with their desired nomination values.
+
+To ensure that you submit a valid body, it is recommended to first GET the current nomination options for the desired delivery day, timescale and border direction. Use the [`getTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/getTimescaleNominations) endpoint for this.
+
+> 💡 It is always advised to first fetch the "current nominations" even if there has been none made, as **Empire** will take care of calculating the right MTUs to use, taking [clock changes](https://github.com/britned/empire-platform-api#-data-formats) into consideration. First fetching the values and then **mapping the `mtu` values** into the response is the best way to avoid the `MTU_LIST_MISALIGNED` errors.
+
+The endpoint returns a set of MTUs along with their `status` (being `EDITABLE` or `LOCKED`), your _Transmission Rights_ for the provided timescale and any current nomination values in place.
 
 When submitting your new or edited nominations, ensure to:
-* Either only submit nominations for `EDITABLE` MTUs or, if submitting for `LOCKED` ones, ensure to submit the **same** value that the MTU already has.
-* Submit no `value` for the MTU if the (`LOCKED`) MTU doesn't have a nomination value, or you wouldn't like to submit a nomination for it. For example, if you'd like to submit 10MW nominations for MTUs `12:00-13:00` UTC and `14:00-15:00` UTC, use
-```
+
+* Either only submit nominations for `EDITABLE` MTUs or, if submitting for `LOCKED` ones, ensure to submit the **same** value that the MTU already has
+* Submit no `value` for the MTU if the (`LOCKED`) MTU doesn't have a nomination value, or you wouldn't like to submit a nomination for it. For example, if you'd like to submit 10MW nominations for MTUs `12:00-13:00` UTC and `14:00-15:00` UTC, use the following payload
+
+```json
 {
-  "mtus": [{
-    "mtu": "2023-10-04T12:00:00.000Z",
-    "value": 10
-  }, {
-    "mtu": "2023-10-04T13:00:00.000Z"
-  }, {
-    "mtu": "2023-10-04T14:00:00.000Z",
-    "value": 10
-  }]
+  "mtus": [
+    {
+      "mtu": "2023-10-04T12:00:00.000Z",
+      "value": 10
+    },
+    {
+      "mtu": "2023-10-04T13:00:00.000Z"
+    },
+    {
+      "mtu": "2023-10-04T14:00:00.000Z",
+      "value": 10
+    }
+  ]
 }
 ```
+
+Please make sure to:
+
 * Include all MTUs in a sequence, i.e. don't leave gaps between subsequent MTUs
 * Ensure you're using the correct delivery period and border direction to avoid errors related to "Locked MTUs"
 * Always send _all_ nominations you wish to submit, change or keep, in every payload. Submitting nominations for the same delivery day, border direction and timescale will _overwrite_ any previous nominations!
 
-# Entering Nominations using _XML_
+# Entering Nominations using XML file uploads
 
-You can use XML files to enter or edit your nominations. The XML files should follow the  
-[schema](https://github.com/britned/empire-platform-api/files/12801513/manual-upload-nomination-schema.zip)
-as Empire will validate the uploaded file against that.
-The XML can be uploaded to Empire via the UI, using the [Manual File Upload](https://empire.britned.com/manual-file-upload) feature, or via the API.
+You can use XML files to enter or edit your nominations. The XML files should follow the attached 
+[nominations schema](https://github.com/britned/empire-platform-api/files/12801513/manual-upload-nomination-schema.zip)
+as **Empire** will validate the uploaded file against that.
+
+The XML file can be uploaded to Empire via the UI, using the [Manual File Upload](https://empire.britned.com/manual-file-upload) feature, or via the API.
+
 ## Uploading a Nominations XML via the API
-To upload a nominations XML, first send a POST request to the [uploadAttachment](https://britned.github.io/empire-platform-api/#/attachment/uploadAttachment) endpoint, with the XML in the `file` field of the body, as per the documentation. This will upload the XML file as an _attachment_ to Empire. Please bear in mind that no validation takes place at this point as Empire will not interpret the file at this point, just store it.
-The file upload endpoint will return an `id`, please take a note of this.
 
-Then, send a POST request to the [uploadTimescaleNominations](https://britned.github.io/empire-platform-api/#/manual-file-upload/uploadTimescaleNominations) endpoint, with the `attachmentId` in the body being the `id` from the above request. This will apply and interpret the previously uploaded attachment as a nominations file - triggering all validations and checks.
-Should the request return an error, it means that no nominations have been entered and the errors should be fixed before they can be processed.
+To upload a nominations XML, first send a POST request to the [`uploadAttachment`](https://britned.github.io/empire-platform-api/#/attachment/uploadAttachment) endpoint, with the XML in the `file` field of the body, as per the documentation. This will upload the XML file as an _Attachment_ to Empire. 
+
+💡 Please bear in mind that no validation takes place at this point as Empire will not interpret the file, just store it. The file upload endpoint will return an id field in the response, please take a note of this.
+
+Then, send a POST request to the [`uploadTimescaleNominations`](https://britned.github.io/empire-platform-api/#/manual-file-upload/uploadTimescaleNominations) endpoint, with the `attachmentId` in the body being the `id` from the request above. This will apply and interpret the previously uploaded attachment as a nominations file - triggering all validations and checks. Should the request return an error, it means that no nominations have been entered and the errors should be fixed before they can be processed.
 
 Example XML files can be found on [BritNed's website](https://www.britned.com/customer-testing/), as well as examples to perform file uploads from Postman.
 
-## Common mistakes with XML nominations ##
-The below error messages are the most common pitfalls of XML nominations uploading.
+## Common mistakes with XML nominations
 
-### MTU `<timestamp>` is not editable. The only accepted value is the one already in the system ###
-You have included at least one MTU that is not in an _editable_ status in Empire.
-An MTU is editable if you have TRs to nominate for it, and its nomination window hasn't been closed yet.
-If this error occurs, please double check the dates and times included in the XML as well as the direction of the intended nomination.
+The below problems are the most common pitfalls of XML nominations uploading.
 
-You can include non-editable(locked) MTUs in your nomination XML as long as their nomination values are _exactly_ what Empire already has on record. The only exception from this is if you had no nomination for a now locked MTU and you wish to submit it in a subsequent nomination file. In this case, please ensure that you include `0` as the nomination value for the affected MTUs!
+**MTU `<timestamp>` is not editable. The only accepted value is the one already in the system**
 
-### The number of points must be equal to the number of mtus in time interval ###
+You have included at least one MTU that is not in an _editable_ status in **Empire**. An MTU is editable if you have _Transmission Rights_ to nominate for it, and its nomination window hasn't been closed yet. If this error occurs, please double check the dates and times included in the XML as well as the direction of the intended nomination.
+
+You can include non-editable (a.k.a `LOCKED`) MTUs in your nomination XML as long as their nomination values are _exactly_ what Empire already has on record. The only exception from this is if you had no nomination for a now locked MTU and you wish to submit it in a subsequent nomination file. In this case, please ensure that you include `0` as the nomination value for the affected MTUs!
+
+**The number of points must be equal to the number of mtus in time interval**
+
 The number of `<Point>` tags, defining MTUs to nominate for, isn't consistent with the timeframe defined in the `<timeInterval>` and/or the `<matching_Time_Period.timeInterval>` tag. Please ensure that the start and end timestamps are in UTC and that the end time is _not_ included as an additional MTU in the `<Point>` list.
 
-For example
-```
+For example:
+
+```xml
 <timeInterval>
         <start>2023-10-04T14:00Z</start>
         <end>2023-10-04T22:00Z</end>
 </timeInterval>
 ```
+
 must mean that exactly 8 `<Point>` tags are listed below it.
 
-### The uploaded file does not conform to any of the given schemas ###
-There is most likely a syntax or semantic issue with the XML file you submitted. Please check your XML's conformity to the above referred schemas.
-Pay special attention to ensuring that your organisation's EIC code is correct, as well as the timestamps and directions.
+**The uploaded file does not conform to any of the given schemas**
+
+There is most likely a syntactical or semantical issue with the XML file you submitted. Please check your XML's conformity to the above referred [nominations schema](https://github.com/britned/empire-platform-api/files/12801513/manual-upload-nomination-schema.zip). Pay special attention to ensuring that your organisation's EIC code is correct, as well as the timestamps and directions.
