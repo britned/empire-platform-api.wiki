@@ -207,7 +207,7 @@ The actual _Bids_ in each _Bid Group_ contains an `mtu`, `price` and `capacity` 
 The above payload creates 2 _Bid Groups_ for the specified MTUs such that (in descending order of bid price):
 
 | MTU           | Bid capacity (MW) | Bid Price (EUR) |
-| ------------- | ----------------- | --------------- |
+| ------------- | ----------------: | --------------: |
 | 16:00 - 17:00 | 6                 | 1               |
 | 17:00 - 18:00 | 6                 | 1               |
 | 18:00 - 19:00 | 6                 | 1               |
@@ -215,7 +215,7 @@ The above payload creates 2 _Bid Groups_ for the specified MTUs such that (in de
 | 20:00 - 21:00 | 6                 | 1               |
 
 | MTU           | Bid capacity (MW) | Bid Price (EUR) |
-| ------------- | ----------------- | --------------- |
+| ------------- | ----------------: | --------------: |
 | 16:00 - 17:00 | 5                 | 0.5             |
 | 17:00 - 18:00 | 5                 | 0.5             |
 | 18:00 - 19:00 | 5                 | 0.5             |
