@@ -5,10 +5,10 @@ It is recommended to poll the endpoints no more frequently than every 5 seconds 
 
 # General Messages #
 General Messages contains system-wide announcements that might be relevant to all participants. Such messages can be about:
-* auctions being published and moving statuses
-* nomination windows opening and closing
+* Auctions being published and moving statuses
+* Nomination windows opening and closing
 * Buy-Now offers being published
-* nomination window overrides
+* Nomination window overrides
 
 The General Messages can be accessed via the [getSystemMessages](https://britned.github.io/empire-platform-api/#/messages/getSystemMessages) endpoint.
 When querying this endpoint, please ensure to have all mandatory query parameters correctly selected.
