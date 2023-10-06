@@ -30,7 +30,7 @@ The endpoint takes a `deliveryDay`, `type` `borderDirection` query parameters, t
 
 To ensure that you submit a valid body, it is recommended to first GET the current nomination options for the desired delivery day, timescale and border direction. Use the [`getTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/getTimescaleNominations) endpoint for this.
 
-> 💡 It is always advised to first fetch the "current nominations" even if there has been none made, as **Empire** will take care of calculating the right MTUs to use, taking [clock changes](https://github.com/britned/empire-platform-api#-data-formats) into consideration. First fetching the values and then **mapping the `mtu` values** into the response is the best way to avoid the `MTU_LIST_MISALIGNED` errors.
+> 💡 It is [always advised](https://github.com/britned/empire-platform-api/wiki/General#handling-mtus) to first fetch the "current nominations" even if there has been none made, as **Empire** will take care of calculating the right MTUs to use, taking [clock changes](https://github.com/britned/empire-platform-api#-data-formats) into consideration. First fetching the values and then **mapping the `mtu` values** into the response is the best way to avoid the `MTU_LIST_MISALIGNED` errors.
 
 The endpoint returns a set of MTUs along with their `status` (being `EDITABLE` or `LOCKED`), your _Transmission Rights_ for the provided timescale and any current nomination values in place.
 
