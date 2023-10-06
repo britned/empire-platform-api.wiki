@@ -21,4 +21,6 @@ The Participant Inbox contains messages related to your organisation specificall
 * Curtailment action taken on your Transmission Rights and / or nominations
 
 The Participant Inbox can be queried via the [getParticipantMessages](https://britned.github.io/empire-platform-api/#/messages/getParticipantMessages) endpoint. This will fetch all messages fitting the search criteria.
-The [getParticipantUnreadMessages](https://britned.github.io/empire-platform-api/#/messages/getParticipantUnreadMessages) fetches any _unread_ messages by your organisation - meaning that this endpoint only fetches the same message once!
+
+The [getParticipantUnreadMessages](https://britned.github.io/empire-platform-api/#/messages/getParticipantUnreadMessages) fetches the number of your unread messages.
+Keep in mind, that if you poll the above, `getParticipantMessages` endpoint frequently, this number will always stay 0 (or a low number) as each poll to the `getParticipantMessages` endpoint zeroes this number!
