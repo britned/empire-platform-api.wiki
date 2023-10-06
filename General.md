@@ -9,6 +9,26 @@ Take the endpoints under the [`auction`](https://britned.github.io/empire-platfo
 * the [`getAuctions`](https://britned.github.io/empire-platform-api/#/auction/getAuctions) authenticated endpoint will return the number of bids a Participant has made for the given Auction, which is obviously not possible for the unauthenticated counterpart [`getPublicAuctions`](https://britned.github.io/empire-platform-api/#/public-auction/getPublicAuctions) endpoint
 * the [`getLongTermAuctionResults`](https://britned.github.io/empire-platform-api/#/auction/getLongTermAuctionResults) authenticated endpoint will return "provisional" results for logged in users, which will only be published to the general public once they are "finalized" and then can be queried by the [`getPublicLongTermAuctionResults`](https://britned.github.io/empire-platform-api/#/public-auction/getPublicLongTermAuctionResults)
 
+# Handling MTUs
+
+**Empire** is working with _Market Time Units_ (MTUs) when handling the **"time resolution"** of the _Auctions_, _Nominations_, etc. The system is prepared to handle _60 minute_, _30 minute_ and _15 minute_ MTUs for each Platform functionality resulting in a [delivery day](https://github.com/britned/empire-platform-api#-data-formats) being split into 24, 48 or 96 chunks respectively (on a standard, non-[DST](https://en.wikipedia.org/wiki/Daylight_saving_time) day).
+
+> 💡 Although **Empire** is prepared for it, the MTU resolution used in any functionality is **not expected to change without notice** - any change in them will be communicated towards the Participants in due time.
+
+The best practice to handle the (possibly dynamic) nature of the MTUs is to do the following general 2-step process:
+
+**1. Rely on the system calculating the right MTUs for you**
+
+- always use the respective "get" endpoint to fetch the list of MTUs to be submitted
+- for example first fetch [`getTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/getTimescaleNominations) for your desired delivery day, direction, etc
+- be prepared that the list of MTUs **can be of variable length** based on the delivery day being a [long or short day](https://en.wikipedia.org/wiki/Daylight_saving_time)
+
+**2. Make use of the returned list of MTUs**
+
+- when constructing your "submit" request, map the `mtu` values from _Step #1_ to always match what is expected by **Empire** to be submitted
+- for example send your [`submitTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) request with the mapped list of MTUs
+- enjoy the benefit of not needing to calculate exact UTC timestamps and handling [long or short days](https://en.wikipedia.org/wiki/Daylight_saving_time)
+
 # Handling Validations
 
 Every endpoint in the specification have their validations and possible error cases thoroughly defined in the non `2xx` error codes. The best practice for handling [Platform Validations](https://github.com/britned/empire-platform-api#-errors-and-validations) is to observe the API specification and try to prepare your integration code to **avoid hitting the validations**.
@@ -40,3 +60,4 @@ The various business validations are encapsulated under the _400 Bad Request_, _
 > 
 > B) prepare for your request being rejected and handle validation errors
 >   - errors can and should be handled individually using the `code` field returned in the error response (e.g `INVALID_NOMINATION_VALUE`)
+
