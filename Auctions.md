@@ -226,7 +226,7 @@ Please observe that the two groups contain bids for different MTUs - the second 
 
 > ❗ **Submitting a DA / ID bid request for an auction will always overwrite any existing bids with the new payload!**
 > 
-> - If you wish to change your existing bids, you can do so by first sending a `GET` request to the [`getDayAheadOrIntraDayAuctionBids` (https://britned.github.io/empire-platform-api/#/auction/getDayAheadOrIntraDayAuctionBids) endpoint, to obtain the _Bid Group_ IDs, then include the bid group ID before each bid group, followed by the `bids` object as above.
+> - If you wish to change your existing bids, you can do so by first sending a `GET` request to the [`getDayAheadOrIntraDayAuctionBids`](https://britned.github.io/empire-platform-api/#/auction/getDayAheadOrIntraDayAuctionBids) endpoint, to obtain the _Bid Group_ IDs, then include the bid group ID before each bid group, followed by the `bids` object as above.
 > - If you wish to append more bids to the existing ones, also ensure to include all existing bids using their _Bid Group_ ID, followed by the new bid groups you wish to add.
 
 # Bidding using XML file uploads
