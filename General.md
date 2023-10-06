@@ -1,4 +1,4 @@
-# Public endpoints
+# Public Endpoints
 
 Several endpoints in the API Specification (under the tags starting with the `public` prefix, e.g `public-auction`, `public-nomination`) do not require [authentication](https://github.com/britned/empire-platform-api#-getting-started) - these are the endpoints serving the publicly facing features of **Empire**.
 
