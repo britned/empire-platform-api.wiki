@@ -1,7 +1,5 @@
-[[🎓 General|General]]
-
-[[🔨 Auctions|Auctions]]
-
-[[⚡︎ Nominations|Nominations]]
-
-[[💬 Messages|Messages]]
+- [[🏠 Home|Home]]
+- [[🎓 General|General]]
+- [[🔨 Auctions|Auctions]]
+- [[⚡︎ Nominations|Nominations]]
+- [[💬 Messages|Messages]]
