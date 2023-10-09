@@ -31,6 +31,7 @@ To view the _Auction Schedule List_ as a Participant use the [`getAuctions`](htt
 * as the screen is paginated, specify the `limit` and the `offset` parameter 
 * specify the `sortBy` parameter, on the GUI the default is `BIDDING_PERIOD_START_DESC`
 * freely specify the `borderDirection` or `timescale` or `productType` depending on what type and list of _Auctions_ you are wanting to filter
+* if you wish to add a delivery date from/to parameter to your query, please bear in mind that Empire uses an `overlap` validation when filtering for such date ranges. This means that if and auction's delivery period start and end dates _overlap_ even for a single day with your specified start and end delivery date range, the auction will be returned by the endpoint.
 
 # Auction Results List
 
@@ -45,6 +46,7 @@ The endpoint specification does not outline these as it is for general use so pl
 * as the screen is paginated, specify the `limit` and the `offset` parameter 
 * specify the `sortBy` parameter, on the GUI the default is `BIDDING_PERIOD_START_DESC`
 * freely specify the `borderDirection` or `timescale` or `productType` depending on what type and list of _Auctions_ you are wanting to filter
+* if you wish to add a delivery date from/to parameter to your query, please bear in mind that Empire uses an `overlap` validation when filtering for such date ranges. This means that if and auction's delivery period start and end dates _overlap_ even for a single day with your specified start and end delivery date range, the auction will be returned by the endpoint.
 
 # Auction Details
 
