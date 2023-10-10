@@ -15,6 +15,8 @@
 
 This wiki acts as a technical knowledgebase which demonstrates various specific use cases which can come up when integrating to **Empire**. The team working on **Empire** continuously expands the articles with topics about the semantics of the different features.
 
+In order to get started please refer to the [README.md](https://github.com/britned/empire-platform-api#readme) of the GitHub repository.
+
 Find the articles you're interested in below or by searching in the right sidebar.
 
 * [[🎓 General|General]] - topics not connected to any particular feature
