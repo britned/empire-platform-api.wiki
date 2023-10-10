@@ -15,7 +15,18 @@
 
 This wiki acts as a technical knowledgebase which demonstrates various specific use cases which can come up when integrating to **Empire**. The team working on **Empire** continuously expands the articles with topics about the semantics of the different features.
 
-In order to get started please refer to the [README.md](https://github.com/britned/empire-platform-api#readme) of the GitHub repository.
+In order to get started please refer to the [README.md](https://github.com/britned/empire-platform-api#readme) of the GitHub repository. Topics include:
+* [🏃 Getting Started](https://github.com/britned/empire-platform-api#-getting-started)
+* [🔌 Environments](https://github.com/britned/empire-platform-api#-environments)
+* [🎓 General Concepts](https://github.com/britned/empire-platform-api#-general-concepts)
+  - [❓ What is Participant ID](https://github.com/britned/empire-platform-api#-what-is-participant-id)
+  - [👥 Roles and Permissions](https://github.com/britned/empire-platform-api#-roles-and-permissions)
+  - [⛔ Errors and Validations](https://github.com/britned/empire-platform-api#-errors-and-validations)
+  - [📊 Data Formats](https://github.com/britned/empire-platform-api#-data-formats)
+
+
+***
+
 
 Find the articles you're interested in below or by searching in the right sidebar.
 
