@@ -36,7 +36,8 @@ The endpoint returns a set of MTUs along with their `status` (being `EDITABLE` o
 
 When submitting your new or edited nominations, ensure to:
 
-* Either only submit nominations for `EDITABLE` MTUs or, if submitting for `LOCKED` ones, ensure to submit the **same** value that the MTU already has
+* You can only submit values for `EDITABLE` MTUs only
+* Always submit the nomination values in kW 
 * Submit no `value` for the MTU if the (`LOCKED`) MTU doesn't have a nomination value, or you wouldn't like to submit a nomination for it. For example, if you'd like to submit 10MW nominations for MTUs `12:00-13:00` UTC and `14:00-15:00` UTC, use the following payload
 
 ```json
@@ -44,14 +45,14 @@ When submitting your new or edited nominations, ensure to:
   "mtus": [
     {
       "mtu": "2023-10-04T12:00:00.000Z",
-      "value": 10
+      "value": 10000
     },
     {
       "mtu": "2023-10-04T13:00:00.000Z"
     },
     {
       "mtu": "2023-10-04T14:00:00.000Z",
-      "value": 10
+      "value": 10000
     }
   ]
 }
@@ -59,7 +60,7 @@ When submitting your new or edited nominations, ensure to:
 
 Please make sure to:
 
-* Include all MTUs in a sequence, i.e. don't leave gaps between subsequent MTUs
+* Always include all MTUs of the Delivery Day in a sequence, i.e. don't leave gaps between subsequent MTUs
 * Ensure you're using the correct delivery period and border direction to avoid errors related to "Locked MTUs"
 * Always send _all_ nominations you wish to submit, change or keep, in every payload. Submitting nominations for the same delivery day, border direction and timescale will _overwrite_ any previous nominations!
 
