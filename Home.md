@@ -15,6 +15,18 @@
 
 This wiki acts as a technical knowledgebase which demonstrates various specific use cases which can come up when integrating to **Empire**. The team working on **Empire** continuously expands the articles with topics about the semantics of the different features.
 
+
+Find the articles you're interested in below or by searching in the right sidebar.
+
+* [[🎓 General|General]] - topics not connected to any particular feature
+* [[🔨 Auctions|Auctions]] - listing _Auctions_, fetching their results, submitting _Bids_
+* [[⚡︎ Nominations|Nominations]] - fetching, submitting and aggregating _Nominations_
+* [[💬 Messages|Messages]] - fetching general and Participant-specific system _Messages_
+
+
+***
+
+
 In order to get started please refer to the [README.md](https://github.com/britned/empire-platform-api#readme) of the GitHub repository. Topics include:
 * [🏃 Getting Started](https://github.com/britned/empire-platform-api#-getting-started)
 * [🔌 Environments](https://github.com/britned/empire-platform-api#-environments)
@@ -23,14 +35,3 @@ In order to get started please refer to the [README.md](https://github.com/britn
   - [👥 Roles and Permissions](https://github.com/britned/empire-platform-api#-roles-and-permissions)
   - [⛔ Errors and Validations](https://github.com/britned/empire-platform-api#-errors-and-validations)
   - [📊 Data Formats](https://github.com/britned/empire-platform-api#-data-formats)
-
-
-***
-
-
-Find the articles you're interested in below or by searching in the right sidebar.
-
-* [[🎓 General|General]] - topics not connected to any particular feature
-* [[🔨 Auctions|Auctions]] - listing _Auctions_, fetching their results, submitting _Bids_
-* [[⚡︎ Nominations|Nominations]] - fetching, submitting and aggregating _Nominations_
-* [[💬 Messages|Messages]] - fetching general and Participant-specific system _Messages_
