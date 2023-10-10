@@ -37,7 +37,7 @@ The endpoint returns a set of MTUs along with their `status` (being `EDITABLE` o
 
 The [`submitTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) endpoint provides a straightforward way to submit your organisation's nominations via **Empire's** REST API.
 
-The endpoint takes a `deliveryDay`, `type` `borderDirection` query parameters, the `X-Participant-Id` header, and a payload of MTUs along with their desired nomination values.
+The endpoint takes a `deliveryDay`, `type` (_used for Timescale_), `borderDirection` query parameters, the `X-Participant-Id` header, and a payload of MTUs along with their desired nomination values.
 
 > ❗ Please note that with the JSON API Nomination you always have to send _all_ nominations you wish to submit, change or keep for every `EDITABLE` MTUs at all times, in every payload. Submitting `NULL` nominations for the same delivery day, border direction and timescale will _overwrite_ any previous nominations!
 
