@@ -24,9 +24,8 @@ and result in the `AggregatedNominations` schema to be returned with a 200 OK re
 
 # Entering Nominations using the JSON API
 
-The [`submitTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) endpoint provides a straightforward way to submit your organisation's nominations via **Empire's** REST API.
+## Synchronising your system with Empire 
 
-The endpoint takes a `deliveryDay`, `type` `borderDirection` query parameters, the `X-Participant-Id` header, and a payload of MTUs along with their desired nomination values.
 
 To ensure that you submit a valid body, it is recommended to first GET the current nomination options for the desired delivery day, timescale and border direction. Use the [`getTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/getTimescaleNominations) endpoint for this.
 
@@ -34,11 +33,21 @@ To ensure that you submit a valid body, it is recommended to first GET the curre
 
 The endpoint returns a set of MTUs along with their `status` (being `EDITABLE` or `LOCKED`), your _Transmission Rights_ for the provided timescale and any current nomination values in place.
 
+## Submit Nominations through the JSON API
+
+The [`submitTimescaleNominations`](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) endpoint provides a straightforward way to submit your organisation's nominations via **Empire's** REST API.
+
+The endpoint takes a `deliveryDay`, `type` `borderDirection` query parameters, the `X-Participant-Id` header, and a payload of MTUs along with their desired nomination values.
+
+> ❗ Please note that with the JSON API Nomination you always have to send _all_ nominations you wish to submit, change or keep for every `EDITABLE` MTUs at all times, in every payload. Submitting `NULL` nominations for the same delivery day, border direction and timescale will _overwrite_ any previous nominations!
+
 When submitting your new or edited nominations, ensure to:
 
 * You can only submit values for `EDITABLE` MTUs only
 * Always submit the nomination values in kW 
-* Submit no `value` for the MTU if the (`LOCKED`) MTU doesn't have a nomination value, or you wouldn't like to submit a nomination for it. For example, if you'd like to submit 10MW nominations for MTUs `12:00-13:00` UTC and `14:00-15:00` UTC, use the following payload
+* Submit no `value` for the MTU if the (`LOCKED`) MTU doesn't have a nomination value, or you wouldn't like to submit a nomination for it. 
+
+For example, if you'd like to submit 10MW nominations for MTUs `12:00-13:00` UTC and `14:00-15:00` UTC, use the following payload
 
 ```json
 {
