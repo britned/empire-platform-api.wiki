@@ -3,3 +3,4 @@
 - [[🔨 Auctions|Auctions]]
 - [[⚡︎ Nominations|Nominations]]
 - [[💬 Messages|Messages]]
+- [[📚 Public data|Public data]]
