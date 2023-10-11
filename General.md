@@ -51,3 +51,10 @@ The various business validations are encapsulated under the _400 Bad Request_, _
       - or between the `flooredValue` and your TRs in case the MTU is in `FLOORED` state
 2. prepare for your request being rejected and handle validation errors
    - errors can and should be handled individually using the `code` field returned in the error response (e.g `INVALID_NOMINATION_VALUE`)
+
+# Rate limiting 
+
+In order to prevent DDOS attacks or any third party overloading the system Empire has two levels of Rate Limiting for API queries: 
+* authenticated API calls using an API key: 500 requests per 5 minutes 
+* public non-authenticated API calls: 250 requests per 5 minutes 
+
