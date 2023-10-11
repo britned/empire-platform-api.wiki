@@ -85,7 +85,7 @@ The XML file can be uploaded to Empire via the UI, using the [Manual File Upload
 
 To upload a nominations XML, first send a POST request to the [`uploadAttachment`](https://britned.github.io/empire-platform-api/#/attachment/uploadAttachment) endpoint, with the XML in the `file` field of the body, as per the documentation. This will upload the XML file as an _Attachment_ to Empire. 
 
-💡 Please bear in mind that no validation takes place at this point as Empire will not interpret the file, just store it. The file upload endpoint will return an id field in the response, please take a note of this.
+>💡 Please bear in mind that no validation takes place at this point as Empire will not interpret the file, just store it. The file upload endpoint will return an id field in the response, please take a note of this.
 
 Then, send a POST request to the [`uploadTimescaleNominations`](https://britned.github.io/empire-platform-api/#/manual-file-upload/uploadTimescaleNominations) endpoint, with the `attachmentId` in the body being the `id` from the request above. This will apply and interpret the previously uploaded attachment as a nominations file - triggering all validations and checks. Should the request return an error, it means that no nominations have been entered and the errors should be fixed before they can be processed.
 
