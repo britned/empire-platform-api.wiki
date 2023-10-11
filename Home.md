@@ -13,7 +13,7 @@
 
 ---
 
-This wiki acts as a technical knowledgebase which demonstrates various specific use cases which can come up when integrating to **Empire**. In order to get started with the integration please refer to the [README.md](https://github.com/britned/empire-platform-api#readme) of the repository. Topics include:
+This wiki acts as a technical knowledgebase which demonstrates **various specific use cases** and **internal business logic** which can come up when integrating to **Empire**. In order to get started with the integration please refer to the [README.md](https://github.com/britned/empire-platform-api#readme) of the repository about general technical topics which include:
 
 * [🏃 Getting Started](https://github.com/britned/empire-platform-api#-getting-started)
 * [🔌 Environments](https://github.com/britned/empire-platform-api#-environments)
