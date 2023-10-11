@@ -2,7 +2,10 @@
 
 > ⚠️ Users that are not registered with BritNed are able to use the **public** endpoints without an API Key for fetching publicly available data from Empire.
 
-Whilst most API endpoints published in the [API Navigator](https://britned.github.io/empire-platform-api) require an API Key _(see [Getting Started](https://github.com/britned/empire-platform-api#-getting-started))_, Empire does publish some level of data to the public domain. This includes: 
+Several endpoints in the API Specification (under the tags starting with the `public` prefix, e.g `public-auction`, `public-nomination`) do not require [authentication](https://github.com/britned/empire-platform-api#-getting-started) - these are the endpoints serving the publicly facing features of **Empire**.
+
+Participants are **free to use** these endpoints at their convenience, although some of them have authenticated "counterparts", which can offer extended functionality for logged-in users.
+
 * [Aggregated Nominations Overview](https://empire.britned.com/public/aggregated-nominations-overview) - publishing the NTC in both Border Directions, alongside with the Aggregated Nominations in both Border Directions and the Netted Nominations _(Flow)_ of the Interconnector 
 * [Auction Schedule](https://empire.britned.com/public/auctions) - list of Auctions that are between `PRELIMINARY_SPEC_PUBLISHED` to `PROVISIONAL_RESULTS_PUBLISHED` state 
 * [Auction Results](https://empire.britned.com/public/auction-results) - list of Auctions that are in `FINAL_RESULTS_PUBLISHED` state
