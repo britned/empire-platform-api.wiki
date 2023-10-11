@@ -24,7 +24,7 @@ Within the [🧭 API Navigator](https://britned.github.io/empire-platform-api) p
 * [`getPublicLongTermAuctionResults`](https://britned.github.io/empire-platform-api/#/public-auction/getPublicLongTermAuctionResults) - Auction Results for any Long Term Auction 
 * [`getPublicDayAheadOrIntraDayAuctionResults`](https://britned.github.io/empire-platform-api/#/public-auction/getPublicDayAheadOrIntraDayAuctionResults) - Auction Results for any Day Ahead or Intraday Auction
 
-> 💡 For internal business logic on specific parameters please refer to the [🔨 Auctions](https://github.com/britned/empire-platform-api/wiki/Auctions) Wiki page
+> 💡 For internal business logic on specific parameters please also refer to the [🔨 Auctions](https://github.com/britned/empire-platform-api/wiki/Auctions) Wiki page
 
 # Aggregated Nomination Overview
 
@@ -36,7 +36,9 @@ Empire publishes the following data
 
 Use the [`getPublicAggregatedNominationsOverview`](https://britned.github.io/empire-platform-api/#/public-nominations/getPublicAggregatedNominationsOverview) endpoint to fetch the above information. Parameters that can be set are: 
 
-* `deliveryDay` - string of the Delivery Day requested 
-* `timescales` - array of the Timescales `LONG_TERM`, `DAY_AHEAD`, `INTRA_DAY`
+* `deliveryDay` - the selected [delivery day](https://github.com/britned/empire-platform-api#-data-formats) in `YYYY-MM-DD` format
+* `timescales` - array of the Timescales with the following values: `LONG_TERM`, `DAY_AHEAD`, `INTRA_DAY`
 
-> 💡 Make sure to include all three Timescales if you want to query the Interconnector's _Netted Nominations_ for determining the Flow of BritNed
+> ⚠️  Make sure to include all three Timescales if you want to query the Interconnector's _Netted Nominations_ for determining the _Flow_ of BritNed
+> 
+> Use the following syntax in query parameters: `?deliveryDay=XXXX-XX-XX&timescales=LONG_TERM&timescales=DAY_AHEAD&timescales=INTRA_DAY`
