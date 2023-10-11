@@ -22,7 +22,7 @@ Find the articles you're interested in below or by searching in the right sideba
 * [[🔨 Auctions|Auctions]] - listing _Auctions_, fetching _Auction_ results, submitting _Bids_
 * [[⚡︎ Nominations|Nominations]] - fetching, submitting and aggregating _Nominations_
 * [[💬 Messages|Messages]] - fetching general and Participant-specific system _Messages_
-* [[📚 Public data|Public data]] - fetching publicly available data from Empire
+* [[📚 Public Data|Public Data]] - fetching publicly available data from Empire
 
 
 ***
