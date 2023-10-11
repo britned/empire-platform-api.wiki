@@ -7,7 +7,7 @@
 
 <p align="center">
   <i>
-    Welcome to the <strong>Wiki</strong> of <strong>Empire's Platform API</strong>!
+    Welcome to the <strong>Wiki</strong> of the <strong>Empire Platform</strong>!
   </i>
 </p>
 
