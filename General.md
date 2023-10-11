@@ -1,3 +1,10 @@
+Please make sure to also familiarise yourselves with the [🎓 General Concepts](https://github.com/britned/empire-platform-api#-general-concepts) regarding technical topics including:
+
+* [❓ What is Participant ID](https://github.com/britned/empire-platform-api#-what-is-participant-id)
+* [👥 Roles and Permissions](https://github.com/britned/empire-platform-api#-roles-and-permissions)
+* [⛔ Errors and Validations](https://github.com/britned/empire-platform-api#-errors-and-validations)
+* [📊 Data Formats](https://github.com/britned/empire-platform-api#-data-formats)
+
 # Handling MTUs
 
 **Empire** is working with _Market Time Units_ (MTUs) when handling the **"time resolution"** of the _Auctions_, _Nominations_, etc. The system is prepared to handle _60 minute_, _30 minute_ and _15 minute_ MTUs for each Platform functionality resulting in a [delivery day](https://github.com/britned/empire-platform-api#-data-formats) being split into 24, 48 or 96 chunks respectively (on a standard, non-[DST](https://en.wikipedia.org/wiki/Daylight_saving_time) day).
