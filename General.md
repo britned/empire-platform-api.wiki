@@ -61,8 +61,9 @@ The various business validations are encapsulated under the _400 Bad Request_, _
 
 # Rate Limiting 
 
-In order to prevent DDOS attacks or any third party overloading the system Empire has two levels of Rate Limiting for API queries: 
+In order to prevent DDoS attacks or any third party overloading the system, **Empire** has two levels of Rate Limiting for API requests:
 
-* authenticated API calls using an API key: 500 requests per 5 minutes 
-* public non-authenticated API calls: 250 requests per 5 minutes 
-
+| Request Type | Rate Limit |
+| ------------ | ---------- |
+| non-authenticated a.k.a [public](https://github.com/britned/empire-platform-api/wiki/Public-Data) API calls | 250 requests / 5 minutes / IP address |
+| authenticated API calls using an [_API Key_](https://github.com/britned/empire-platform-api#-getting-started) | 500 requests / 5 minutes / _API Key_ |
