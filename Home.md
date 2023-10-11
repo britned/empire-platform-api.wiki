@@ -18,8 +18,8 @@ This wiki acts as a technical knowledgebase which demonstrates various specific 
 
 Find the articles you're interested in below or by searching in the right sidebar.
 
-* [[🎓 General|General]] - topics not connected to any particular feature
-* [[🔨 Auctions|Auctions]] - listing _Auctions_, fetching their results, submitting _Bids_
+* [[🎓 General|General]] - topics not connected to any particular feature _(MTUs, validations, rate limits)_
+* [[🔨 Auctions|Auctions]] - listing _Auctions_, fetching _Auction_ results, submitting _Bids_
 * [[⚡︎ Nominations|Nominations]] - fetching, submitting and aggregating _Nominations_
 * [[💬 Messages|Messages]] - fetching general and Participant-specific system _Messages_
 * [[📚 Public data|Public data]] - fetching publicly available data from Empire
