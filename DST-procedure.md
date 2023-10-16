@@ -1,4 +1,4 @@
-# Daylight Saving Overview 
+# Daylight Saving Time Overview 
 
 The DST period starts on the last Sunday of March and ends on the last Sunday of October. The exact date will change each year but the day and month stay constant.
 
@@ -16,12 +16,12 @@ In Empire, DST impacts all Day Ahead and Intraday auctions and nominations for a
    - This will impact Day Ahead and Intraday 1 auctions 
    - This will impact Long Term, Day Ahead and Intraday Nominations
 
-# Daylight saving Testing Procedures 
+# DST Testing Procedures 
 
-> 💡 Make sure to follow the [Auction Schedule](https://training.empire.britned.com/auctions) to see the published Day Ahead and Intraday 1 auctions for the "long" and "short" days that are impacted by Daylight saving
+> 💡 Make sure to follow the [Auction Schedule](https://training.empire.britned.com/auctions) to see the published Day Ahead and Intraday 1 auctions for the "long" and "short" days that are impacted by DST.
 
 Prior to last Sunday of March and the last Sunday of October, BritNed will run certain test scenarios on the [Training Environment](https://training.empire.britned.com/) of Empire. All registered Participants can freely take part of the different Testing Scenarios through either the GUI or the dedicated API endpoints as described in the [[Auctions]] and [[Nominations]] sections. BritNed will notify all Market Participants prior to conducting the DST Testing Scenarios. The generic testing regime is as follows: 
-* **publish & open the Day Ahead and Intraday 1 auction** for the "long" or "short" day impacted by the Daylight Saving weeks ahead
+* **publish & open the Day Ahead and Intraday 1 auction** for the "long" or "short" day impacted by the DST weeks ahead
 * Market Participants are able to **place bids for the Day Ahead or Intraday 1 auctions** through the GUI or the API 
 * BritNed will **allocate the Day Ahead and Intraday 1 auctions** well ahead of time, to ensure that every Market Participant that submitted bids get their Transmission Rights allocated 
 * following the successful allocations of the Day Ahead and the Intraday Transmission Rights, Market Participants will be able to **submit either Day Ahead or Intraday Nominations** to the "long" or "short" day as long as Transmission Rights were allocated using either the GUI or the API
