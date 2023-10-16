@@ -26,6 +26,8 @@ Prior to last Sunday of March and the last Sunday of October, BritNed will run c
 * BritNed will **allocate the Day Ahead and Intraday 1 auctions** well ahead of time, to ensure that every Market Participant that submitted bids get their Transmission Rights allocated 
 * following the successful allocations of the Day Ahead and the Intraday Transmission Rights, Market Participants will be able to **submit either Day Ahead or Intraday Nominations** to the "long" or "short" day as long as Transmission Rights were allocated using either the GUI or the API
 
+> ❗️ **Market Participants can freely use the GUI for submitting bids for Day Ahead and the Intraday 1 auction, alongside with submitting Long Term, Day Ahead, Intraday Nominations as well as long as there are respective Transmission Rights allocated for the relevant Timescales MTU for the given Delivery Day**
+
 # Using the API for submitting bids & nominations 
 
 ## _Day-Ahead_ and _Intraday_ bidding
@@ -101,4 +103,29 @@ The above payload creates 1 _Bid Group_ for the specified MTUs, including the ad
 | 03:00 - 04:00 | 5                 | 0.1               |
 
 > ❗ Remember that when **submitting a DA / ID bid request for an auction will always overwrite any existing bids with the new payload!**
-> Read [Day-Ahead and Intraday bidding](https://github.com/britned/empire-platform-api/wiki/Auctions#day-ahead-and-intraday-bidding) for more details and information about bidding
+
+> ❗ Read [Day-Ahead and Intraday bidding](https://github.com/britned/empire-platform-api/wiki/Auctions#day-ahead-and-intraday-bidding) for more details and information about bidding
+
+## Submitting _Long Term_ or _Day Ahead_ or _Intraday_ nominations 
+
+### Synchronising your system with Empire
+To ensure that you submit a valid body, it is recommended to first GET the current nomination options for the desired delivery day, timescale and border direction. Use the [getTimescaleNominations](https://britned.github.io/empire-platform-api/#/nomination/getTimescaleNominations) endpoint for this.
+
+As the Backend works in `UTC` _(which is not impacted by DST)_ will return the correct number of MTU for each Delivery Day: 
+* on a "short" day _(last Sunday of March)_ the API return will include 
+   - 23 MTUs for all Timescales  
+* on a "long" day _(last Sunday of October)_ the API return will include 
+   - 25 MTUs for all Timescales 
+
+> ❗ Read [Synchronising your system with Empire](https://github.com/britned/empire-platform-api/wiki/Nominations#synchronising-your-system-with-empire) for more details and information about this step
+
+### Submit Nominations through the JSON API
+The [submitTimescaleNominations](https://britned.github.io/empire-platform-api/#/nomination/submitTimescaleNominations) endpoint provides a straightforward way to submit your organisation's nominations via Empire's REST API.
+
+As the Backend works in `UTC` _(which is not impacted by DST)_ will return the correct number of MTU for each Delivery Day: 
+* on a "short" day _(last Sunday of March)_ the API request must include 
+   - 23 MTUs for all Timescales  
+* on a "long" day _(last Sunday of October)_ the API request must include 
+   - 25 MTUs for all Timescales 
+
+> ❗ Read [Submit Nominations through the JSON API](https://github.com/britned/empire-platform-api/wiki/Nominations#submit-nominations-through-the-json-api) for more details and information about this step
