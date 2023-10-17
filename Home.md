@@ -20,10 +20,9 @@ The team working on **Empire** continuously expands the articles with topics abo
 * [[⚡︎ Nominations|Nominations]] - fetching, submitting and aggregating _Nominations_
 * [[💬 Messages|Messages]] - fetching general and Participant-specific system _Messages_
 * [[🏞️ Public Data|Public Data]] - fetching publicly available data from Empire
-
+* [[🕑 DST Procedure|DST Procedure]] - details about how Empire handles clock changes
 
 ***
-
 
 This wiki acts as a technical knowledgebase which demonstrates **various specific use cases** and **internal business logic** which can come up when integrating to **Empire**. In order to get started with the integration please refer to the [README.md](https://github.com/britned/empire-platform-api#readme) of the repository about general technical topics which include:
 
