@@ -32,9 +32,9 @@ Empire validates Participant bids based on BritNed's [Access Rules](https://www.
 | Capacity | Price | Allowed for _Long Term_ | Allowed for _Day Ahead_ / _Intraday_ |
 |:-:|:-:|:-:|:-:|
 | NULL | NULL | ❌ | ✅ |
-| NULL | 0    | ? | ? |
+| NULL | 0    | ❌ | ❌ |
 | NULL | >0   | ❌ | ❌ |
-| 0    | NULL | ? | ? |
+| 0    | NULL | ❌ | ❌ |
 | 0    | 0    | ❌ | ✅ |
 | 0    | >0   | ❌ | ❌ |
 | >0   | NULL | ❌ | ❌ |
