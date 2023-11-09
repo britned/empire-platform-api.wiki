@@ -22,7 +22,7 @@
 Empire validates Participant bids based on BritNed's [Access Rules](https://www.britned.com/regulation/). Invalid bids will be rejected, when submitted either via the UI or the API. The bid validation rules can be found in the below table.
 
 | | _Long Term_ | _Day Ahead_ / _Intraday_ |
-|-|:-:|:-:|
+|:-:|:-:|:-:|
 | **Offered Capacity (OC) Validation** | Requested capacity cannot exceed Offered Capacity (OC) | Requested capacity cannot exceed Offered Capacity (OC) |
 | **Same Bid Validation** | Bids cannot have the same price | Bids for the __same MTU__ cannot have the same price with the exception of 0 capacity with 0 price |
 | **Empty Bid Validation** | There must be at least 1 _Bid Group_ (i.e a price with capacity), an empty bid cannot be submitted | There must be at least 1 _Bid Group_ (i.e. a price with capacity) for at least 1 MTU, a completely empty bid cannot be submitted |
