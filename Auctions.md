@@ -19,7 +19,7 @@
 
 # Bidding Validations
 
-Empire validates Participant bids based on BritNed's [Access Rules](https://www.britned.com/regulation/). Invalid bids will be rejected, when submitted either via the UI or the API. The bid validation rules can be found in the below table.
+**Empire** validates Participant bids based on BritNed's [Access Rules](https://www.britned.com/regulation/). Invalid bids will be rejected, when submitted either via the UI or the API (with the appropriate [error code](https://github.com/britned/empire-platform-api#-errors-and-validations)). The bid validation rules can be found in the tables below.
 
 | | _Long Term_ | _Day Ahead_ / _Intraday_ |
 |:-:|:-:|:-:|
