@@ -17,17 +17,29 @@
 | `PROVISIONAL_RESULTS_PUBLISHED` | Schedule | ✅ | ✅ | ❌ |
 | `FINAL_RESULTS_PUBLISHED` | Results | ✅ | ✅ | ✅ |
 
-# Bidding validations
+# Bidding Validations
 
-Empire validates participant bids based on BritNed's Access Rules. Invalid bids will be rejected, when submitted either via the UI or API. The bid validation rules can be found in the below table.
+Empire validates Participant bids based on BritNed's [Access Rules](https://www.britned.com/regulation/). Invalid bids will be rejected, when submitted either via the UI or the API. The bid validation rules can be found in the below table.
 
-| | LT | DA / ID |
+| | _Long Term_ | _Day Ahead_ / _Intraday_ |
 |-|:-:|:-:|
-| `Capacity` | 0 capacity **never** allowed | 0 capacity allowed any time |
-| `OC validation` | {capacity} <= OC | {capacity} <= OC |
-| `Capacity - price validation rules` | {capacity}-{price} allowed <p> {capacity}-NULL **not** allowed <p> {capacity}-0 **not** allowed <p> 0-{price} **not** allowed <p> 0-0 **not** allowed <p> NULL-NULL **not** allowed   | {capacity}-{price} allowed <p> {capacity}-NULL **not** allowed <p> {capacity}-0 allowed <p> 0-{price} **not** allowed <p> 0-0 allowed <p> NULL-NULL allowed |
-| `Same bid validation` | same {capacity} - same {price} **NOT** allowed within auction <p> different {capacity} - same {price} **NOT** allowed within auction | same {capacity} - same {price} per MTU not allowed, **unless it is 0-0** <p> different {capacity} - same {price} per MTU not allowed, **unless it is 0-0** |
-| `Empty bids` | "Bid Group" must have at least one {capacity}-{price} - doesn't matter because here the {capacity}-{price} = bid group | the bid group must have at least one MTU Where there is a valid {capacity}-{price} to be able to submit |
+| **Offered Capacity (OC) Validation** | Requested capacity cannot exceed Offered Capacity (OC) | Requested capacity cannot exceed Offered Capacity (OC) |
+| **Same Bid Validation** | Bids cannot have the same price | Bids for the __same MTU__ cannot have the same price with the exception of 0 capacity with 0 price |
+| **Empty Bid Validation** | There must be at least 1 _Bid Group_ (i.e a price with capacity), an empty bid cannot be submitted | There must be at least 1 _Bid Group_ (i.e. a price with capacity) for at least 1 MTU, a completely empty bid cannot be submitted |
+
+**Capacity & Price Validation Rules**
+
+| Capacity | Price | Allowed for _Long Term_ | Allowed for _Day Ahead_ / _Intraday_ |
+|:-:|:-:|:-:|:-:|
+| NULL | NULL | ❌ | ✅ |
+| NULL | 0    | ? | ? |
+| NULL | >0   | ❌ | ❌ |
+| 0    | NULL | ? | ? |
+| 0    | 0    | ❌ | ✅ |
+| 0    | >0   | ❌ | ❌ |
+| >0   | NULL | ❌ | ❌ |
+| >0   | 0    | ❌ | ✅ |
+| >0   | >0   | ✅ | ✅ | 
 
 # Auction Schedule List
 
