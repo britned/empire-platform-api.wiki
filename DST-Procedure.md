@@ -107,7 +107,7 @@ The above payload creates 1 _Bid Group_ for the specified MTUs, including the ad
 > ❗ Remember that when submitting a DA / ID bid request for an auction will always **overwrite any existing bids with the new payload!**
 
 ***
-The following sample payload illustrates submitting _Intraday_ bids for the 31st of March 2024 _("short day")_ for the first 7 MTUs between 00:00 to 07:00 _(as 02:00 to 03:00 doesn't exist):
+The following sample payload illustrates submitting _Intraday_ bids for the 31st of March 2024 _("short day")_ for the first 7 MTUs between 00:00 to 07:00 _(as 02:00 to 03:00 doesn't exist)_:
 
 ```json
 {
