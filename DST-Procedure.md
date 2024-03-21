@@ -46,7 +46,7 @@ As the Backend works in `UTC` _(which is not impacted by DST)_ it is required th
    - 25 MTUs for _Day Ahead_ auction 
    - 9 MTUs for the _Intraday 1_ auction
 
-The following sample payload illustrated submitting _Intraday_ bids for the 29th of October 2023 _("long day")_ for the first 5 MTUs between 00:00 to 04:00 _(as 02:00 to 03:00 is duplicated_):
+The following sample payload illustrates submitting _Intraday_ bids for the 29th of October 2023 _("long day")_ for the first 5 MTUs between 00:00 to 04:00 _(as 02:00 to 03:00 is duplicated_):
 
 ```json
 {
@@ -105,6 +105,84 @@ The above payload creates 1 _Bid Group_ for the specified MTUs, including the ad
 | 02:00 | 03:00 - 04:00   | 5                 | 0.1             |
 
 > ❗ Remember that when submitting a DA / ID bid request for an auction will always **overwrite any existing bids with the new payload!**
+
+***
+The following sample payload illustrates submitting _Intraday_ bids for the 31st of March 2024 _("short day")_ for the first 7 MTUs between 00:00 to 07:00 _(as 02:00 to 03:00 doesn't exist):
+
+```json
+{
+  "bidGroups": [
+    {
+      "bids": [
+        {
+          "mtu": "2024-03-30T23:00:00.000Z",
+          "value": {
+            "price": 0.1,
+            "capacity": 5000
+          }
+        },
+        {
+          "mtu": "2024-03-31T00:00:00.000Z",
+          "value": {
+            "price": 0.1,
+            "capacity": 5000
+          }
+        },
+        {
+          "mtu": "2024-03-31T01:00:00.000Z",
+          "value": {
+            "price": 0.1,
+            "capacity": 5000
+          }
+        },
+        {
+          "mtu": "2024-03-31T02:00:00.000Z",
+          "value": {
+            "price": 0.1,
+            "capacity": 5000
+          }
+        },
+        {
+          "mtu": "2024-03-31T03:00:00.000Z",
+          "value": {
+            "price": 0.1,
+            "capacity": 5000
+          }
+        },
+        {
+          "mtu": "2024-03-31T04:00:00.000Z",
+          "value": {
+            "price": 0.1,
+            "capacity": 5000
+          }
+        },
+        {
+          "mtu": "2024-03-31T05:00:00.000Z",
+          "value": {
+            "price": 0.1,
+            "capacity": 5000
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+The above payload creates 1 _Bid Group_ for the specified MTUs. Because of the clock going forward, the 02:00-03:00 MTU will be skipped: 
+
+| UTC   | MTU             | Bid capacity (MW) | Bid Price (EUR) |
+| ----- | --------------- | ----------------: | --------------: |
+| 23:00 | 00:00 - 01:00   | 5                 | 0.1             |
+| 00:00 | 01:00 - 02:00   | 5                 | 0.1             |
+| 01:00 | 03:00 - 04:00   | 5                 | 0.1             |
+| 02:00 | 04:00 - 05:00   | 5                 | 0.1             |
+| 03:00 | 05:00 - 06:00   | 5                 | 0.1             |
+| 04:00 | 06:00 - 07:00   | 5                 | 0.1             |
+| 05:00 | 07:00 - 08:00   | 5                 | 0.1             |
+
+> ❗ Remember that when submitting a DA / ID bid request for an auction will always **overwrite any existing bids with the new payload!**
+
 
 # Submitting _Long Term_, _Day Ahead_ or _Intraday_ Nominations 
 
