@@ -112,6 +112,16 @@ The [`getDayAheadOrIntraDayAuctionParticipantResults`](https://britned.github.io
 
 > ❗ Please note that prior to the **1.1.0 release** of the API being live the `requestedCapacity` will always be `NULL` even when the Participant's own results are requested. With the release above this endpoint will also be extended to include the `marginalPrice` for each MTU
 
+## Fetching XML Auction Results
+
+The [`getAuctionAllocationResultsReport`](https://britned.github.io/empire-platform-api/#/reporting/getAuctionAllocationResultsReport) endpoint can be used to fetch Auction Results in a standard _"ECAN Allocation Results Document v4.0"_ XML format.
+
+The endpoint need to receive the Participant's own [Participant ID](https://github.com/britned/empire-platform-api?tab=readme-ov-file#-what-is-participant-id) in the `X-Participant-Id` request header along with the value of the `idOrDisplayId` parameter in the request path which need to contain either:
+  * an "Internal ID" / in UUIDv4 format, can be obtained from the browser URLs or the `id` field of an Auction object
+  * a "Display ID" / shown on the GUI, or can be obtained from the `displayId` field of an Auction object
+
+The resulting XML file can be validated against the attached [auction results](https://github.com/user-attachments/files/17558971/auction-allocation-results-schema.zip) schema definition.
+
 # Bidding using the JSON API
 
 Bidding for Long Term (LT) and Day Ahead / Intraday auctions (DA/ID) has separate endpoints. This is because whilst bidding for LT requires only a requested capacity and bid amount, for DA/ID this is broken down to an MTU level - requiring a different payload to be sent and validated.
