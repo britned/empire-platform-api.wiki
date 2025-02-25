@@ -21,6 +21,7 @@ The team working on **Empire** continuously expands the articles with topics abo
 * [[💬 Messages|Messages]] - fetching general and Participant-specific system _Messages_
 * [[🏞️ Public Data|Public Data]] - fetching publicly available data from Empire
 * [[🕑 DST Procedure|DST Procedure]] - details about how Empire handles clock changes
+* [[🪝 Webhooks|Webhooks]] - detailed information about handling _Webhooks_
 
 ***
 
