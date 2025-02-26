@@ -15,7 +15,7 @@
 | `BIDDING_OPEN` | Schedule | ✅ | ❌ | ❌ |
 | `BIDDING_CLOSED` | Schedule | ✅ | ❌ | ❌ | 
 | `PROVISIONAL_RESULTS_PUBLISHED` | Schedule | ✅ | ✅ | ❌ |
-| `FINAL_RESULTS_PUBLISHED` | Results | ✅ | ✅ | ✅ |
+| `FINAL_RESULTS_PUBLISHED` | Schedule / Results | ✅ | ✅ | ✅ |
 
 # Bidding Validations
 
@@ -43,7 +43,7 @@
 
 # Auction Schedule List
 
-The _Auction Schedule_ is used to list all the Auctions that are between `PRELIMINARY_SPEC_PUBLISHED` and `PROVISIONAL_RESULTS_PUBLISHED` statuses. BritNed schedules _Long Term_ auctions based on their internal schedule. _Day Ahead_ and _Intraday_ auctions are recurring Auctions that are managed automatically.
+The _Auction Schedule_ is used to list all the Auctions that are between `PRELIMINARY_SPEC_PUBLISHED` and `FINAL_RESULTS_PUBLISHED` statuses. BritNed schedules _Long Term_ auctions based on their internal schedule. _Day Ahead_ and _Intraday_ auctions are recurring Auctions that are managed automatically.
 
 _Day Ahead_ and _Intraday Auctions_ get published every single day based on the following schedule automatically: 
 ![0f853cdc-4a48-c964-7cd1-3aa53e852f9f](https://github.com/britned/empire-platform-api/assets/8511450/ee25e0cb-60da-4e08-b085-b8dc56cd29f7)
