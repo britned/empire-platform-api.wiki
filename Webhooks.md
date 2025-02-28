@@ -101,7 +101,7 @@ In order to make sure the requests are originated from **Empire** Participants c
 
 | Environment    | IP Addresses |
 |----------------|--------------|
-| **PRODUCTION** | `34.241.130.214`<br/>`XX.XX.XX.XX`<br/>`XX.XX.XX.XX`<br/>`35.157.94.168`<br/>`XX.XX.XX.XX`<br/>`XX.XX.XX.XX`<br/> |
+| **PRODUCTION** | `34.241.130.214`<br/>`52.51.125.60`<br/>`54.73.152.4`<br/>`35.157.94.168`<br/>`3.69.111.192`<br/>`3.76.67.69`<br/> |
 | **TRAINING**   | `52.211.234.221`<br/>`52.215.241.30`<br/>`52.48.169.210` |
 
 ## Signature Verification
