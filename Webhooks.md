@@ -97,7 +97,7 @@ The URLs defined MUST have a valid **CA-Signed Certificate** issued by a trusted
 
 ## IP Whitelisting
 
-In order to make sure the requests are originated from **Empire** Participants can use the following IP addresses to whitelist the appropriate environments:
+In order to make sure the requests are originated from **Empire** Participants can use the following IP addresses to whitelist the appropriate environments. Request can be received from **any** of the defined IP addresses, please make sure to whitelist **all of them**.
 
 | Environment    | IP Addresses |
 |----------------|--------------|
