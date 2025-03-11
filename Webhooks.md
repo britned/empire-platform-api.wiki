@@ -81,6 +81,8 @@ As a reply **Empire** does not expect any specific response to be returned. Alth
 
 > 💡 For a general "positive acknowledgement" a `204 - No Content` status code with empty request body may be sent.
  
+---
+
 # Webhook Security
 
 Ensuring the **security and integrity** of _Webhooks_ is a **shared responsibility** of the producer (in this case **Empire**) and the consumers (in this case the Participants).
@@ -168,3 +170,78 @@ signature = 'v0=' +
 The resulting `signature` should look something like `v0=316235a7b4a8d21a1...`
 
 This string should be compared to the value of the `X-Webhook-Signature` request header and if they does not match, the request should be **dropped**.
+
+---
+
+# Minimal Working Examples
+
+The following examples can be used to kickstart working with Webhooks, including an example implementation if [Signature Verification](#signature-verification)
+
+## Node.js & Express
+
+The Node.js example is using `express` and `body-parser` libraries, and Node's built-in `crypto` library for HMAC signature verification.
+
+```js
+// configuration
+const SIGNING_SECRET = '<YOUR_SIGNING_SECRET_HERE>';
+const REPLAY_ATTACK_MINUTES = 2;
+
+// external dependencies
+const express = require('express');
+const bodyParser = require('body-parser');
+
+// Node dependencies
+const crypto = require('crypto');
+
+const app = express();
+const port = 3000;
+
+// save raw body on request for signature validation
+app.use(bodyParser.json({
+  verify: (req, res, buf) => {
+    req.rawBody = buf
+  }
+}));
+
+// webhooks are sent as POST requests
+app.post('/', (req, res) => {
+  validateSignature(req);
+
+  const eventType = req.headers['x-webhook-event-type'];
+  console.log(`Received Webhook: ${eventType}`);
+
+  // TODO: implement custom webhook logic based on `eventType`
+
+  res.status(204).send();
+})
+
+// signature validation based on request
+function validateSignature(req) {
+  const signature = req.headers['x-webhook-signature'];
+  const timestamp = Number.parseInt(req.headers['x-webhook-timestamp']);
+  const body = req.rawBody; // make sure to use raw body (string)
+
+  // compare timestamps to avoid replay attacks
+  const now = Math.round(Date.now() / 1000);
+
+  if ((now - timestamp) > REPLAY_ATTACK_MINUTES * 60) {
+    throw new Error('request is too old, possible replay attack');
+  }
+
+  // calculate signature to ensure authenticity
+  const signatureBase = `v0:${timestamp}:${body}`;
+  const hash = crypto.createHmac('sha256', SIGNING_SECRET)
+    .update(signatureBase)
+    .digest('hex');
+  const computedSignature = `v0=${hash}`;
+
+  if (computedSignature !== signature) {
+    throw new Error('invalid request signature');
+  }
+}
+
+// start webhook handler
+app.listen(port, () => {
+  console.log(`Webhook handler listening on port ${port}`);
+})
+```
