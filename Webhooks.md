@@ -196,7 +196,7 @@ const crypto = require('crypto');
 const app = express();
 const port = 3000;
 
-// save raw body on request for signature validation
+// save raw body on request for signature verification
 app.use(bodyParser.json({
   verify: (req, res, buf) => {
     req.rawBody = buf
@@ -215,7 +215,7 @@ app.post('/', (req, res) => {
   res.status(204).send();
 })
 
-// signature validation based on request
+// signature verification based on request
 function verifySignature(req) {
   const signature = req.headers['x-webhook-signature'];
   const timestamp = Number.parseInt(req.headers['x-webhook-timestamp']);
