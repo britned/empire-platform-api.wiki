@@ -205,7 +205,7 @@ app.use(bodyParser.json({
 
 // webhooks are sent as POST requests
 app.post('/', (req, res) => {
-  validateSignature(req);
+  verifySignature(req);
 
   const eventType = req.headers['x-webhook-event-type'];
   console.log(`Received Webhook: ${eventType}`);
@@ -216,7 +216,7 @@ app.post('/', (req, res) => {
 })
 
 // signature validation based on request
-function validateSignature(req) {
+function verifySignature(req) {
   const signature = req.headers['x-webhook-signature'];
   const timestamp = Number.parseInt(req.headers['x-webhook-timestamp']);
   const body = req.rawBody; // make sure to use raw body (string)
