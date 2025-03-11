@@ -208,9 +208,12 @@ app.post('/', (req, res) => {
   verifySignature(req);
 
   const eventType = req.headers['x-webhook-event-type'];
-  console.log(`Received Webhook: ${eventType}`);
+  console.log(`Received Webhook Event: ${eventType}`);
 
-  // TODO: implement custom webhook logic based on `eventType`
+  const body = req.body;
+  console.log(body);
+
+  // TODO: implement custom webhook logic based on `eventType` or `body.eventType`
 
   res.status(204).send();
 })
