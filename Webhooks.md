@@ -175,11 +175,11 @@ This string should be compared to the value of the `X-Webhook-Signature` request
 
 # Minimal Working Examples
 
-The following examples can be used to kickstart working with Webhooks, including an example implementation if [Signature Verification](#signature-verification)
+The following examples can be used to kickstart working with _Webhooks_, an example implementation of [Signature Verification](#signature-verification) also included.
 
 ## Node.js & Express
 
-The Node.js example is using `express` and `body-parser` libraries, and Node's built-in `crypto` library for HMAC signature verification.
+The Node.js example is using `express` and `body-parser` libraries, and Node's built-in `crypto` library for HMAC-256 signature verification.
 
 ```js
 // configuration
