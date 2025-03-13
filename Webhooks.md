@@ -93,7 +93,7 @@ Ensuring the **security and integrity** of _Webhooks_ is a **shared responsibili
 
 **Empire** is enforcing **HTTPS URLs** to be defined for each _Webhook_ on the **PRODUCTION** [environment](https://github.com/britned/empire-platform-api#-environments).
 
-The URLs defined MUST have a valid **CA-Signed Certificate** issued by a trusted Certificate Authority (no self-signed certificates are allowed). Failing to pass the certificate validation will cause **Empire** not to invoke the _Webhook_ at all (errors will turn up in the "History" section).
+The URLs defined MUST have a valid **CA-Signed Certificate** issued by a trusted Certificate Authority (no self-signed certificates are allowed, the trusted CAs can be found in [this list](https://github.com/user-attachments/files/19228921/trusted-certificates.txt)). Failing to pass the certificate validation will cause **Empire** not to invoke the _Webhook_ at all (errors will turn up in the "History" section).
 
 > 💡 In order to ease the testing process, on the **TRAINIG** environment HTTP URLs are allowed to be specified.
 
