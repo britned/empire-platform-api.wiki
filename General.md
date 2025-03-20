@@ -67,3 +67,67 @@ In order to prevent DDoS attacks or any third party overloading the system, **Em
 | ------------ | ---------- |
 | non-authenticated a.k.a [public](https://github.com/britned/empire-platform-api/wiki/Public-Data) API calls | 250 requests / 5 minutes / IP address |
 | authenticated API calls using an [_API Key_](https://github.com/britned/empire-platform-api#-getting-started) | 500 requests / 5 minutes / _API Key_ |
+
+
+# Role / Permission Matrix
+
+You can find the current configuration of [Roles and Permissions](https://github.com/britned/empire-platform-api#-roles-and-permissions) that are available for Participants. Any other _Permission_ that can be found throughout the [specification](https://github.com/britned/empire-platform-api/blob/main/openapi.yaml) are reserved for _Interconnector Operators_ and cannot be added to any Participant _Role_.
+
+| Permission / Role                                  | `PART_ADMIN` | `PART_TRADER` | `PART_NOMINATOR` | `PART_NOM_TRADER` | `PART_VIEW` |
+|----------------------------------------------------|:-:|:-:|:-:|:-:|:-:|
+| _Auction Management_                               |
+| `VIEW_PUBLISHED_AUCTIONS`                          | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `MANAGE_LT_AUCTION_BIDS`                           | ✓ | ✓ |   | ✓ |   |
+| `MANAGE_DA_ID_AUCTION_BIDS`                        | ✓ | ✓ |   | ✓ |   |
+| _TRs & Nominations_                                |
+| `VIEW_OWN_TRANSMISSION_RIGHTS`                     | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `VIEW_OWN_TIMESCALE_NOMINATIONS`                   | ✓ |   | ✓ | ✓ | ✓ |
+| `MANAGE_OWN_TIMESCALE_NOMINATIONS`                 | ✓ |   | ✓ | ✓ |   |
+| _Aggregated Nominations_                           |
+| `VIEW_OWN_TIMESCALE_OR_BPP_AGGREGATED_NOMINATIONS` | ✓ |   | ✓ | ✓ | ✓ |
+| _Default Bids_                                     |
+| `VIEW_OWN_DEFAULT_BIDS`                            | ✓ | ✓ |   | ✓ | ✓ |
+| `MANAGE_OWN_DEFAULT_BIDS`                          | ✓ | ✓ |   | ✓ |   |
+| _Default Nominations_                              |
+| `VIEW_OWN_DEFAULT_NOMINATIONS`                     | ✓ |   | ✓ | ✓ | ✓ |
+| `MANAGE_OWN_DEFAULT_NOMINATIONS`                   | ✓ |   | ✓ | ✓ |   |
+| _Organisations & Users_                            |
+| `VIEW_OWN_ORGANISATIONS`                           | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `VIEW_OWN_USERS`                                   | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `MANAGE_OWN_USERS`                                 | ✓ |   |   |   |   |
+| _Dashboards_                                       |
+| `VIEW_PARTICIPANT_DASHBOARD`                       | ✓ | ✓ | ✓ | ✓ | ✓ |
+| _Messages_                                         |
+| `VIEW_GENERAL_SYSTEM_MESSAGES`                     | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `VIEW_PARTICIPANT_MESSAGES`                        | ✓ | ✓ | ✓ | ✓ | ✓ |
+| _Bidding Configuration_                            |
+| `VIEW_OWN_BIDDING_CONFIGURATION`                   | ✓ | ✓ |   | ✓ | ✓ |
+| `MANAGE_OWN_BIDDING_CONFIGURATION`                 | ✓ | ✓ |   | ✓ |   |
+| _Organisation Documents_                           |
+| `VIEW_OWN_ORGANISATION_DOCUMENTS`                  | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `MANAGE_OWN_ORGANISATION_DOCUMENTS`                | ✓ |   |   |   |   |
+| _Secondary Market_                                 |
+| `VIEW_OWN_SECONDARY_MARKET_RETURNS`                | ✓ | ✓ |   | ✓ | ✓ |
+| `MANAGE_SECONDARY_MARKET_RETURNS`                  | ✓ | ✓ |   | ✓ |   |
+| `VIEW_OWN_SECONDARY_MARKET_TRANSFERS`              | ✓ | ✓ |   | ✓ | ✓ |
+| `MANAGE_SECONDARY_MARKET_LT_TRANSFERS`             | ✓ | ✓ |   | ✓ |   |
+| `MANAGE_SECONDARY_MARKET_DA_ID_TRANSFERS`          | ✓ | ✓ |   | ✓ |   |
+| _Manual File Upload_                               |
+| `MANAGE_OWN_MANUAL_FILE_UPLOAD_BIDS`               | ✓ | ✓ |   | ✓ |   |
+| `MANAGE_OWN_MANUAL_FILE_UPLOAD_NOMINATIONS`        | ✓ |   | ✓ | ✓ |   |
+| _Audit Logs_                                       |
+| `VIEW_OWN_AUDIT_LOGS`                              | ✓ |   |   |   |   |
+| _Finance_                                          |
+| `VIEW_OWN_SETTLEMENT`                              | ✓ | ✓ |   | ✓ | ✓ |
+| `VIEW_OWN_INVOICES`                                | ✓ | ✓ |   | ✓ | ✓ |
+| `VIEW_OWN_UIOSI`                                   | ✓ | ✓ |   | ✓ | ✓ |
+| _Buy Now Offers_                                   |
+| `VIEW_OWN_BUY_NOW_OFFERS`                          | ✓ | ✓ |   | ✓ | ✓ |
+| `PURCHASE_BUY_NOW_OFFERS`                          | ✓ | ✓ |   | ✓ |   |
+| _Reporting_                                        |
+| `VIEW_OWN_FINANCE_REPORTS`                         | ✓ | ✓ | ✓ | ✓ | ✓ |
+| _Webhooks_                                         |
+| `VIEW_OWN_WEBHOOKS`                                | ✓ |   |   |   |   |
+| `MANAGE_OWN_WEBHOOKS`                              | ✓ |   |   |   |   | 
+| _Help / FAQ_                                       |
+| `VIEW_HELP_FAQ`                                    | ✓ | ✓ | ✓ | ✓ | ✓ |
